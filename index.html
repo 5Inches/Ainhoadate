@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>A little invitation 💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Pinyon+Script&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:    #FBF6EC;
+    --paper-2:  #F4ECDC;
+    --ink:      #3E2C28;
+    --ink-soft: #6c544e;
+    --rose:     #B23A48;
+    --rose-deep:#8C2A38;
+    --blush:    #EAC9C5;
+    --brass:    #C8973F;
+    --brass-2:  #E0B45E;
+    --line:     #D8C7AE;
+    --shadow: 0 18px 50px -18px rgba(62,44,40,.45);
+    --r: 18px;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ height:100%; }
+  body{
+    font-family:"Karla",system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #fff7ef 0%, transparent 60%),
+      linear-gradient(160deg, #f6ddd6 0%, #efd0c9 35%, #e8c3bb 100%);
+    min-height:100dvh;
+    display:flex; align-items:center; justify-content:center;
+    padding:24px 18px; overflow-x:hidden;
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  /* drifting petals */
+  .petals{ position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:1; }
+  .petal{ position:absolute; top:-40px; width:16px; height:16px; background:var(--blush);
+    opacity:.7; border-radius:150% 0 150% 0; animation:fall linear infinite; }
+  @keyframes fall{
+    0%{ transform:translateY(-10vh) rotate(0deg); opacity:0; }
+    10%{ opacity:.8; }
+    100%{ transform:translateY(110vh) rotate(540deg); opacity:.6; }
+  }
+
+  .stage{ position:relative; z-index:2; width:100%; max-width:470px; }
+  .script{ font-family:"Pinyon Script",cursive; color:var(--rose); line-height:1; }
+
+  .paper{
+    background:linear-gradient(180deg,var(--paper),#fdf9f1);
+    border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow);
+  }
+
+  .screen{ display:none; }
+  .screen.active{ display:block; animation:rise .6s ease both; }
+  @keyframes rise{ from{ opacity:0; transform:translateY(24px); } to{ opacity:1; transform:none; } }
+
+  /* ============================================================
+     SCENE 0 — the dancing groom: "will you go on a date with me?"
+     ============================================================ */
+  .ask-card{ position:relative; overflow:hidden; padding:28px 22px 26px; text-align:center; }
+  .doll{ width:230px; max-width:70vw; aspect-ratio:220/300; margin:0 auto 6px; perspective:900px; }
+  .flipper{ position:relative; width:100%; height:100%; transform-style:preserve-3d;
+    transition:transform .7s cubic-bezier(.5,0,.3,1); }
+  .flipper.turned{ transform:rotateY(180deg); }
+  .face{ position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+  .face svg{ width:100%; height:100%; display:block; }
+  .face-back{ transform:rotateY(180deg); }
+
+  .char{ transform-origin:50% 92%; animation:danceBob 1.15s ease-in-out infinite; }
+  .char-back{ transform-origin:50% 92%; animation:danceBob 1.15s ease-in-out infinite; }
+  @keyframes danceBob{
+    0%,100%{ transform:translateY(0) rotate(-3deg); }
+    25%{ transform:translateY(-9px) rotate(3deg); }
+    50%{ transform:translateY(0) rotate(3deg); }
+    75%{ transform:translateY(-9px) rotate(-3deg); }
+  }
+  .ahoge{ transform-origin:bottom center; animation:ahoge 1.6s ease-in-out infinite; }
+  @keyframes ahoge{ 0%,100%{ transform:rotate(-7deg) } 50%{ transform:rotate(9deg) } }
+  .hips{ transform-origin:50% 6%; animation:bumShake .34s ease-in-out infinite; }
+  @keyframes bumShake{ 0%,100%{ transform:translateX(-5px) rotate(-5deg) } 50%{ transform:translateX(5px) rotate(5deg) } }
+  .flag{ transform-origin:left center; animation:flagWave .55s ease-in-out infinite; }
+  @keyframes flagWave{ 0%,100%{ transform:rotate(-5deg) } 50%{ transform:rotate(7deg) } }
+  .char.present{ animation:present .9s ease both; }
+  @keyframes present{ 0%{ transform:translateY(0) } 45%{ transform:translateY(10px) scale(1.05) } 100%{ transform:translateY(0) } }
+
+  .ask-q{
+    font-family:"Cormorant Garamond",serif; font-style:italic; font-size:26px;
+    color:var(--rose-deep); line-height:1.2; margin:8px 6px 18px; min-height:34px;
+  }
+  .btns{ position:relative; text-align:center; margin-top:20px; }
+  .yes-btn{
+    display:inline-block; width:auto; padding:15px 44px;
+    font-family:"Cormorant Garamond",serif; font-weight:700; font-size:23px; letter-spacing:.5px;
+    color:#fff7ef; background:linear-gradient(135deg,var(--rose),var(--rose-deep));
+    border:none; border-radius:14px; cursor:pointer;
+    box-shadow:0 12px 24px -10px rgba(140,42,56,.7); transition:.18s ease;
+  }
+  .yes-btn:hover{ transform:translateY(-2px); }
+  .yes-btn:focus-visible{ outline:3px solid var(--brass); outline-offset:3px; }
+  .yes-btn, .no-btn{ vertical-align:middle; }
+  .no-btn{
+    display:inline-block; margin-left:18px; padding:12px 30px; cursor:pointer;
+    font-family:"Cormorant Garamond",serif; font-weight:700; font-size:20px; color:var(--ink-soft);
+    background:#fffdf8; border:1.5px solid var(--line); border-radius:14px;
+  }
+  .no-btn.loose{
+    position:fixed; left:0; top:0; margin:0; z-index:60;
+    transition:left .12s ease-out, top .12s ease-out;
+  }
+
+  /* ============================================================
+     SCENE 1 — the sealed envelope
+     ============================================================ */
+  .envelope-wrap{ text-align:center; }
+  .tap-hint{ font-family:"Cormorant Garamond",serif; font-style:italic; color:var(--ink-soft);
+    font-size:18px; letter-spacing:.3px; margin-bottom:18px; animation:pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{ opacity:.55 } 50%{ opacity:1 } }
+  .envelope{ position:relative; width:300px; max-width:84vw; aspect-ratio:3/2; margin:0 auto;
+    cursor:pointer; filter:drop-shadow(var(--shadow)); transition:transform .4s ease; }
+  .envelope:hover{ transform:translateY(-4px); }
+  .envelope:focus-visible{ outline:3px solid var(--rose); outline-offset:8px; border-radius:8px; }
+  .env-body{ position:absolute; inset:0;
+    background:linear-gradient(150deg,var(--paper) 0%, var(--paper-2) 100%);
+    border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .env-body::before{ content:""; position:absolute; left:0; right:0; bottom:0;
+    border-style:solid; border-color:transparent; border-width:0 150px 100px 150px;
+    border-bottom-color:#efe3cc; opacity:.7; }
+  .env-flap{ position:absolute; left:0; right:0; top:0; width:0; height:0; margin:auto;
+    border-left:150px solid transparent; border-right:150px solid transparent;
+    border-top:100px solid var(--paper-2); transform-origin:top; transform:rotateX(0deg);
+    transition:transform .55s cubic-bezier(.6,-0.2,.3,1.4); z-index:4;
+    filter:drop-shadow(0 2px 2px rgba(0,0,0,.06)); }
+  .seal{ position:absolute; left:50%; top:46%; transform:translate(-50%,-50%);
+    width:62px; height:62px; border-radius:50%; z-index:6;
+    background:radial-gradient(circle at 35% 30%, var(--brass-2), var(--rose) 70%, var(--rose-deep));
+    box-shadow:0 4px 10px rgba(140,42,56,.45), inset 0 2px 6px rgba(255,255,255,.35);
+    display:flex; align-items:center; justify-content:center;
+    font-family:"Cormorant Garamond",serif; font-weight:700; font-size:26px; color:#fff3e6;
+    transition:transform .4s ease, opacity .4s ease; }
+  .envelope.open .env-flap{ transform:rotateX(178deg); z-index:1; }
+  .envelope.open .seal{ transform:translate(-50%,-50%) scale(.4); opacity:0; }
+
+  /* ============================================================
+     SCENE 2 — the letter
+     ============================================================ */
+  .letter{ position:relative; padding:30px 26px 28px;
+    background:
+      repeating-linear-gradient(transparent, transparent 39px, rgba(178,58,72,.05) 40px),
+      linear-gradient(180deg,var(--paper),#fdf9f1);
+    border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); }
+  .letter::before{ content:""; position:absolute; left:24px; top:16px; bottom:16px; width:1px;
+    background:rgba(178,58,72,.22); }
+
+  .eyebrow{ text-transform:uppercase; letter-spacing:3px; font-size:11px; font-weight:700;
+    color:var(--brass); text-align:center; margin-bottom:8px; }
+  .headline{ text-align:center; margin:4px 0 10px; }
+  .headline .small{ display:block; font-family:"Cormorant Garamond",serif; font-size:24px;
+    font-weight:500; color:var(--ink); margin-bottom:16px; }
+  .headline .big{ display:block; font-size:64px; line-height:1.06; padding-top:4px; }
+  .lede{ font-family:"Cormorant Garamond",serif; font-style:italic; font-size:18px;
+    text-align:center; color:var(--ink-soft); margin:8px 4px 24px; }
+
+  .label{ font-family:"Karla",sans-serif; font-weight:700; font-size:12px; text-transform:uppercase;
+    letter-spacing:1.5px; color:var(--rose-deep); display:flex; align-items:center; gap:8px;
+    margin:0 0 12px 22px; }
+  .label .heart{ color:var(--rose); font-size:15px; }
+
+  .choices{ display:grid; gap:12px; margin:0 0 26px 22px; }
+  .choice{ display:flex; align-items:center; gap:14px; text-align:left; width:100%;
+    padding:14px 16px; cursor:pointer; background:#fffdf8; border:1.5px solid var(--line);
+    border-radius:14px; font-family:inherit; color:var(--ink); transition:.18s ease; }
+  .choice:hover{ border-color:var(--blush); transform:translateY(-2px); }
+  .choice:focus-visible{ outline:3px solid var(--rose); outline-offset:2px; }
+  .choice .emoji{ font-size:28px; line-height:1; flex:none; }
+  .choice .txt b{ font-family:"Cormorant Garamond",serif; font-size:20px; font-weight:600; display:block; }
+  .choice .txt span{ font-size:13px; color:var(--ink-soft); display:block; }
+  .choice .txt .meta{ font-size:11px; color:var(--brass); font-weight:700; letter-spacing:.3px; margin-top:4px; }
+  .choice .tick{ margin-left:auto; width:24px; height:24px; border-radius:50%; flex:none;
+    border:2px solid var(--line); display:grid; place-items:center; color:#fff; font-size:13px; transition:.18s ease; }
+  .choice.selected{ border-color:var(--rose); background:#fff5f1; box-shadow:0 6px 16px -8px rgba(178,58,72,.5); }
+  .choice.selected .tick{ background:var(--rose); border-color:var(--rose); }
+
+  .cta{ display:block; width:100%; padding:16px; cursor:pointer;
+    font-family:"Cormorant Garamond",serif; font-weight:700; font-size:20px; letter-spacing:.5px;
+    color:#fff7ef; background:linear-gradient(135deg,var(--rose),var(--rose-deep));
+    border:none; border-radius:14px; box-shadow:0 12px 24px -10px rgba(140,42,56,.7); transition:.18s ease; }
+  .cta:hover{ transform:translateY(-2px); }
+  .cta:active{ transform:translateY(0); }
+  .cta:disabled{ opacity:.45; cursor:not-allowed; transform:none; box-shadow:none; }
+  .cta:focus-visible{ outline:3px solid var(--brass); outline-offset:3px; }
+
+  /* ============================================================
+     SCENE 3 — the answer
+     ============================================================ */
+  .reveal{ text-align:center; }
+  .reveal .seal-big{ width:84px; height:84px; border-radius:50%; margin:0 auto 14px;
+    background:radial-gradient(circle at 35% 30%, var(--brass-2), var(--rose) 70%, var(--rose-deep));
+    box-shadow:0 8px 20px rgba(140,42,56,.5), inset 0 2px 8px rgba(255,255,255,.4);
+    display:grid; place-items:center; font-size:38px; animation:pop .6s cubic-bezier(.2,1.4,.4,1) both; }
+  @keyframes pop{ from{ transform:scale(0) rotate(-30deg); } to{ transform:scale(1) rotate(0); } }
+  .summary{ background:#fffdf8; border:1px solid var(--line); border-radius:14px;
+    padding:20px; margin:18px 0 22px; text-align:left; }
+  .summary .row{ display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px dashed var(--line); }
+  .summary .row:last-child{ border-bottom:none; }
+  .summary .k{ color:var(--ink-soft); font-size:13px; text-transform:uppercase; letter-spacing:1px; }
+  .summary .v{ font-family:"Cormorant Garamond",serif; font-weight:600; font-size:19px; text-align:right; }
+  .ghost{ display:block; width:100%; margin-top:10px; padding:13px; cursor:pointer;
+    font-family:inherit; font-weight:700; font-size:15px; color:var(--rose-deep);
+    background:transparent; border:1.5px solid var(--blush); border-radius:12px; transition:.18s; }
+  .ghost:hover{ background:#fff5f1; }
+  .ghost:focus-visible{ outline:3px solid var(--rose); outline-offset:2px; }
+  .foot{ text-align:center; margin-top:18px; font-family:"Cormorant Garamond",serif; font-style:italic;
+    color:var(--ink-soft); font-size:15px; }
+
+  @media (prefers-reduced-motion:reduce){
+    *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+    .petals{ display:none; }
+  }
+  @media (max-width:360px){ .headline .big{ font-size:52px; } }
+</style>
+</head>
+<body>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+
+  <main class="stage">
+
+    <!-- SCENE 0: dancing groom + yes/no -->
+    <section class="screen active" id="scene-ask">
+      <div class="paper ask-card" id="ask-card">
+        <div class="doll" id="doll">
+          <div class="flipper" id="flipper">
+
+            <!-- FRONT -->
+            <div class="face face-front">
+              <svg viewBox="0 0 220 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <ellipse cx="110" cy="288" rx="56" ry="10" fill="rgba(60,40,40,.16)"/>
+                <g class="char">
+                  <rect x="93" y="236" width="15" height="40" rx="7" fill="#1d2a47"/>
+                  <rect x="112" y="236" width="15" height="40" rx="7" fill="#1d2a47"/>
+                  <ellipse cx="96" cy="278" rx="13" ry="7" fill="#11192e"/>
+                  <ellipse cx="124" cy="278" rx="13" ry="7" fill="#11192e"/>
+                  <rect x="72" y="172" width="76" height="74" rx="24" fill="#26375a"/>
+                  <path d="M110 176 L96 178 L110 214 L124 178 Z" fill="#f6f1e6"/>
+                  <path d="M110 176 L92 180 L104 206 Z" fill="#1c2944" opacity=".55"/>
+                  <path d="M110 176 L128 180 L116 206 Z" fill="#1c2944" opacity=".55"/>
+                  <path d="M110 180 l-5 6 l5 24 l5 -24 z" fill="#b23a48"/>
+                  <path d="M74 196 q-9 22 10 30" stroke="#f6d2bd" stroke-width="15" fill="none" stroke-linecap="round"/>
+                  <path d="M146 196 q9 22 -10 30" stroke="#f6d2bd" stroke-width="15" fill="none" stroke-linecap="round"/>
+                  <ellipse cx="86" cy="196" rx="9" ry="5" fill="#6aa55c" transform="rotate(-30 86 196)"/>
+                  <ellipse cx="134" cy="196" rx="9" ry="5" fill="#6aa55c" transform="rotate(30 134 196)"/>
+                  <ellipse cx="100" cy="226" rx="9" ry="8" fill="#f6d2bd"/>
+                  <ellipse cx="120" cy="226" rx="9" ry="8" fill="#f6d2bd"/>
+                  <g class="bouquet">
+                    <circle cx="92" cy="190" r="11" fill="#ef89a6"/>
+                    <circle cx="128" cy="192" r="11" fill="#ef89a6"/>
+                    <circle cx="110" cy="182" r="12" fill="#f4a0bb"/>
+                    <circle cx="101" cy="201" r="10" fill="#e87a98"/>
+                    <circle cx="120" cy="202" r="10" fill="#f29ab4"/>
+                    <path d="M88 190 a4 4 0 1 1 6 2" stroke="#d96384" stroke-width="2" fill="none"/>
+                    <path d="M106 182 a4 4 0 1 1 6 2" stroke="#d96384" stroke-width="2" fill="none"/>
+                    <path d="M124 192 a4 4 0 1 1 6 2" stroke="#d96384" stroke-width="2" fill="none"/>
+                  </g>
+                  <rect x="103" y="158" width="14" height="16" rx="6" fill="#f0c4ac"/>
+                  <circle cx="110" cy="118" r="56" fill="#f8d9c4"/>
+                  <circle cx="55" cy="122" r="8" fill="#f3ccb4"/>
+                  <circle cx="165" cy="122" r="8" fill="#f3ccb4"/>
+                  <ellipse cx="74" cy="134" rx="12" ry="7" fill="#f4a6a0" opacity=".7"/>
+                  <ellipse cx="146" cy="134" rx="12" ry="7" fill="#f4a6a0" opacity=".7"/>
+                  <ellipse cx="89" cy="120" rx="15" ry="18" fill="#fff"/>
+                  <ellipse cx="131" cy="120" rx="15" ry="18" fill="#fff"/>
+                  <circle cx="91" cy="122" r="12" fill="#322a3d"/>
+                  <circle cx="129" cy="122" r="12" fill="#322a3d"/>
+                  <circle cx="87" cy="117" r="5" fill="#fff"/>
+                  <circle cx="125" cy="117" r="5" fill="#fff"/>
+                  <circle cx="95" cy="127" r="2.4" fill="#fff" opacity=".85"/>
+                  <circle cx="133" cy="127" r="2.4" fill="#fff" opacity=".85"/>
+                  <circle cx="110" cy="134" r="1.6" fill="#d99e86"/>
+                  <path d="M101 144 Q110 153 119 144" stroke="#b5616a" stroke-width="3" fill="none" stroke-linecap="round"/>
+                  <path d="M52 116 C46 66 80 50 110 50 C140 50 174 66 168 116
+                    C160 96 150 92 150 92 C150 92 150 104 140 104 C140 92 132 88 132 88
+                    C130 100 120 102 120 96 C116 104 108 104 104 96 C100 104 92 102 90 90
+                    C88 100 80 104 78 92 C76 102 70 100 70 92 C66 98 58 100 52 116 Z" fill="#191820"/>
+                  <path class="ahoge" d="M110 52 q6 -16 -4 -22 q14 2 12 18 z" fill="#191820"/>
+                </g>
+              </svg>
+            </div>
+
+            <!-- BACK -->
+            <div class="face face-back">
+              <svg viewBox="0 0 220 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <ellipse cx="110" cy="288" rx="56" ry="10" fill="rgba(60,40,40,.16)"/>
+                <g class="char-back">
+                  <rect x="72" y="150" width="76" height="74" rx="22" fill="#26375a"/>
+                  <rect x="96" y="150" width="28" height="8" rx="4" fill="#f6f1e6"/>
+                  <rect x="109" y="196" width="2.5" height="28" fill="#1b2840"/>
+                  <g class="hips">
+                    <rect x="78" y="204" width="64" height="44" rx="22" fill="#243456"/>
+                    <line x1="110" y1="207" x2="110" y2="246" stroke="#1b2840" stroke-width="2.5"/>
+                    <rect x="86" y="240" width="15" height="36" rx="7" fill="#1d2a47"/>
+                    <rect x="119" y="240" width="15" height="36" rx="7" fill="#1d2a47"/>
+                    <ellipse cx="89" cy="278" rx="13" ry="7" fill="#11192e"/>
+                    <ellipse cx="131" cy="278" rx="13" ry="7" fill="#11192e"/>
+                  </g>
+                  <path d="M74 170 q-11 24 4 36" stroke="#f6d2bd" stroke-width="15" fill="none" stroke-linecap="round"/>
+                  <path d="M146 170 q24 -4 30 -42" stroke="#f6d2bd" stroke-width="15" fill="none" stroke-linecap="round"/>
+                  <line x1="176" y1="130" x2="176" y2="58" stroke="#8a6b4a" stroke-width="4" stroke-linecap="round"/>
+                  <g class="flag">
+                    <path d="M176 62 L216 71 L176 84 Z" fill="#b23a48"/>
+                    <path d="M189 70 a3 3 0 0 1 6 0 a3 3 0 0 1 6 0 q0 4 -6 8 q-6 -4 -6 -8 z" fill="#fff"/>
+                  </g>
+                  <circle cx="110" cy="118" r="56" fill="#191820"/>
+                  <path d="M80 94 q30 -22 60 0" stroke="#2c2a36" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>
+                  <rect x="100" y="150" width="20" height="10" rx="4" fill="#f0c4ac"/>
+                  <path class="ahoge" d="M110 64 q6 -16 -4 -22 q14 2 12 18 z" fill="#191820"/>
+                </g>
+              </svg>
+            </div>
+
+          </div>
+        </div>
+
+        <p class="ask-q" id="ask-q">Will you go on a date with me?</p>
+      </div>
+      <div class="btns" id="btns">
+        <button class="yes-btn" id="yes-btn">Yes 💗</button>
+        <button class="no-btn" id="no-btn" tabindex="-1" aria-hidden="true">No</button>
+      </div>
+    </section>
+
+    <!-- SCENE 1: envelope -->
+    <section class="screen envelope-wrap" id="scene-envelope">
+      <p class="tap-hint" id="hint">a little something for you…</p>
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open your invitation">
+        <div class="env-body"></div>
+        <div class="env-flap"></div>
+        <div class="seal">♥</div>
+      </div>
+    </section>
+
+    <!-- SCENE 2: the letter -->
+    <section class="screen" id="scene-letter">
+      <div class="letter">
+        <p class="eyebrow">You're cordially invited</p>
+        <h1 class="headline">
+          <span class="small">to a</span>
+          <span class="script big">date</span>
+        </h1>
+        <p class="lede" id="lede">…if you'll have me. Choose your restaurant.</p>
+
+        <p class="label"><span class="heart">♥</span> Pick our table</p>
+        <div class="choices" id="choices">
+          <button class="choice" data-key="Danieli il Divino" data-emoji="🍝">
+            <span class="emoji">🍝</span>
+            <span class="txt">
+              <b>Danieli il Divino</b>
+              <span>Romantic Italian, candlelit terrace tucked in the Middelheim park</span>
+              <span class="meta">📍 ≈3.5 km · ~10 min drive · €€€</span>
+            </span>
+            <span class="tick">✓</span>
+          </button>
+          <button class="choice" data-key="Murni Wilrijk" data-emoji="🌿">
+            <span class="emoji">🌿</span>
+            <span class="txt">
+              <b>Murni Wilrijk</b>
+              <span>Fresh, organic world kitchen — cosy &amp; green, by the same park</span>
+              <span class="meta">📍 ≈3.5 km · ~10 min drive · €€</span>
+            </span>
+            <span class="tick">✓</span>
+          </button>
+          <button class="choice" data-key="TBL10" data-emoji="🍽️">
+            <span class="emoji">🍽️</span>
+            <span class="txt">
+              <b>TBL10</b>
+              <span>Upscale Belgian-French bistro on the museum square in 't Zuid</span>
+              <span class="meta">📍 ≈1.5 km · ~5 min · nearest to home</span>
+            </span>
+            <span class="tick">✓</span>
+          </button>
+        </div>
+
+        <button class="cta" id="seal-btn" disabled>Seal my answer</button>
+      </div>
+    </section>
+
+    <!-- SCENE 3: the answer -->
+    <section class="screen reveal" id="scene-done">
+      <div class="letter">
+        <div class="seal-big" id="done-emoji">💌</div>
+        <p class="eyebrow">It's a date</p>
+        <h2 class="headline"><span class="script big">yes</span></h2>
+        <p class="lede">Here's what you chose — send it over so I can book us in.</p>
+        <div class="summary" id="summary"></div>
+        <button class="cta" id="send-btn">Send my answer</button>
+        <button class="ghost" id="copy-btn">Copy it instead</button>
+        <p class="foot" id="signoff">Can't wait. ♡</p>
+      </div>
+    </section>
+
+  </main>
+
+<script>
+  /* ====== personalise here ====== */
+  const CONFIG = {
+    herName: "Ainhoa",      // shows in the letter greeting
+    yourName: "Elyas",      // signs the answer
+    night: "Thursday night",// the fixed date — change if it ever moves
+    whatsappNumber: "32472785037" // your number, international, digits only
+                            // leave "" and Send uses her phone's share sheet / copy
+  };
+
+  const $ = id => document.getElementById(id);
+  function show(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    $(id).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  const reduce = () => window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* ---- petals ---- */
+  (function(){
+    const layer=$('petals'), COLORS=['#EAC9C5','#E6B7B1','#F2D7D5','#dca7a0'];
+    for(let i=0;i<14;i++){
+      const p=document.createElement('span'); p.className='petal';
+      p.style.left=Math.random()*100+'vw';
+      p.style.background=COLORS[i%COLORS.length];
+      const s=10+Math.random()*12; p.style.width=s+'px'; p.style.height=s+'px';
+      p.style.animationDuration=(7+Math.random()*7)+'s';
+      p.style.animationDelay=(-Math.random()*10)+'s';
+      p.style.opacity=.4+Math.random()*.4;
+      layer.appendChild(p);
+    }
+  })();
+
+  // personalise
+  if(CONFIG.herName){ $('lede').textContent = `Dear ${CONFIG.herName} — if you'll have me. Choose your restaurant.`; }
+  if(CONFIG.yourName){ $('signoff').textContent = `Can't wait. — ${CONFIG.yourName} ♡`; }
+
+  /* ============================================================
+     SCENE 0 — the shy "No" + the yes sequence
+     ============================================================ */
+  const askCard=$('ask-card'), noBtn=$('no-btn'), yesBtn=$('yes-btn'), flipper=$('flipper'), askQ=$('ask-q');
+
+  // ---------------- the shy "No" button (clean rewrite) ----------------
+  // It sits in normal flow beside "Yes" until the cursor first comes near.
+  // On that first approach it DETACHES and is re-parented straight to <body>,
+  // so position:fixed is measured against the real viewport (never a transformed
+  // ancestor — that was the old bug). After that it keeps a fixed gap from the
+  // cursor: it slides only the minimum needed, never off-screen, and slips along
+  // walls instead of getting cornered.
+
+  // keep-away distance: aim for ~5 cm, but cap it so it stays sane on small screens
+  function gapPx(){
+    const ideal = 5 * 37.8;                                       // ~5 cm in CSS px
+    const cap   = Math.min(window.innerWidth, window.innerHeight) * 0.32;
+    return Math.max(70, Math.min(ideal, cap));
+  }
+  function clampToView(x,y,w,h){
+    const m=10;
+    return [
+      Math.max(m, Math.min(window.innerWidth  - w - m, x)),
+      Math.max(m, Math.min(window.innerHeight - h - m, y))
+    ];
+  }
+
+  let loose=false;
+  function detach(){
+    if(loose) return;
+    const r=noBtn.getBoundingClientRect();          // where it currently sits beside Yes
+    document.body.appendChild(noBtn);               // escape any transformed ancestor
+    noBtn.classList.add('loose');
+    noBtn.style.left=r.left+'px';
+    noBtn.style.top =r.top +'px';                   // pinned exactly in place — no jump
+    loose=true;
+  }
+
+  function flee(cx,cy){
+    const r=noBtn.getBoundingClientRect();
+    const w=r.width, h=r.height;
+    const bx=r.left+w/2, by=r.top+h/2;
+    const dx=bx-cx, dy=by-cy;
+    const dist=Math.hypot(dx,dy);
+    const gap=gapPx();
+    if(dist>=gap) return;                            // cursor outside the bubble — stay still
+    detach();
+    let ux,uy;                                       // unit vector pointing away from cursor
+    if(dist<1){ const a=Math.random()*6.283; ux=Math.cos(a); uy=Math.sin(a); }
+    else { ux=dx/dist; uy=dy/dist; }
+    // minimal move: push out just enough to restore the gap (never a big leap)
+    let [lx,ly]=clampToView(bx+ux*(gap-dist) - w/2, by+uy*(gap-dist) - h/2, w, h);
+    // if a wall stopped it short, slide sideways to whichever side has more room
+    if(Math.hypot(lx+w/2-cx, ly+h/2-cy) < gap-3){
+      const slide=[[-uy,ux],[uy,-ux]].map(([px,py])=>{
+        const [sx,sy]=clampToView(cx+px*gap - w/2, cy+py*gap - h/2, w, h);
+        return [sx,sy,Math.hypot(sx+w/2-cx, sy+h/2-cy)];
+      }).sort((a,b)=>b[2]-a[2]);
+      lx=slide[0][0]; ly=slide[0][1];
+    }
+    noBtn.style.left=lx+'px'; noBtn.style.top=ly+'px';
+  }
+
+  document.addEventListener('pointermove', e=>{
+    if(!$('scene-ask').classList.contains('active')) return;
+    flee(e.clientX, e.clientY);
+  });
+  // touch / direct pokes: dart away before a tap can land; the button never says "no"
+  noBtn.addEventListener('pointerdown', e=>{ e.preventDefault(); detach(); flee(e.clientX, e.clientY); });
+  noBtn.addEventListener('click',       e=>  e.preventDefault());
+  // keep it on-screen if the window is resized or rotated
+  window.addEventListener('resize', ()=>{
+    if(!loose) return;
+    const r=noBtn.getBoundingClientRect();
+    const [x,y]=clampToView(r.left,r.top,r.width,r.height);
+    noBtn.style.left=x+'px'; noBtn.style.top=y+'px';
+  });
+
+  let busy=false;
+  yesBtn.addEventListener('click', ()=>{
+    if(busy) return; busy=true;
+    noBtn.style.display='none';
+    yesBtn.disabled=true; yesBtn.style.opacity='.5';
+    askQ.textContent = "Eeee — it's a yes! 🎉";
+
+    if(reduce()){ setTimeout(()=>show('scene-envelope'), 400); return; }
+
+    flipper.classList.add('turned');                                   // turn around
+    setTimeout(()=>{ askQ.innerHTML = "happy dance &nbsp;💃"; }, 750);
+    setTimeout(()=>{ flipper.classList.remove('turned');               // turn back
+                     askQ.textContent = "Here — this is for you…"; }, 2700);
+    setTimeout(()=>{ const c=document.querySelector('.face-front .char'); if(c) c.classList.add('present'); }, 3400);
+    setTimeout(()=>{ show('scene-envelope'); }, 4400);
+  });
+
+  /* ============================================================
+     SCENE 1 — open the envelope (hearts & flowers flutter out)
+     ============================================================ */
+  const env=$('envelope');
+  function openEnvelope(){
+    if(env.classList.contains('open')) return;
+    env.classList.add('open');
+    $('hint').style.visibility='hidden';
+    setTimeout(flutter, 170);
+    setTimeout(()=>show('scene-letter'), 950);
+  }
+  function flutter(){
+    if(reduce()) return;
+    const rect=env.getBoundingClientRect();
+    const cx=rect.left+rect.width/2, cy=rect.top+rect.height*0.42;
+    const bits=['💖','🌸','💕','🌷','💗','🌹','✨'];
+    for(let i=0;i<10;i++){
+      const s=document.createElement('span');
+      s.textContent=bits[i%bits.length];
+      s.style.cssText=`position:fixed;left:${cx}px;top:${cy}px;font-size:${15+Math.random()*16}px;z-index:9;pointer-events:none;transform:translate(-50%,-50%);transition:transform 1.7s cubic-bezier(.2,.7,.3,1),opacity 1.7s ease;`;
+      document.body.appendChild(s);
+      requestAnimationFrame(()=>{
+        s.style.transform=`translate(${(Math.random()-.5)*200}px, ${-130-Math.random()*170}px) rotate(${(Math.random()-.5)*100}deg)`;
+        s.style.opacity='0';
+      });
+      setTimeout(()=>s.remove(),1750);
+    }
+  }
+  env.addEventListener('click', openEnvelope);
+  env.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openEnvelope(); }});
+
+  /* ============================================================
+     SCENE 2 — pick the restaurant
+     ============================================================ */
+  const state={ type:null, emoji:null };
+  $('choices').addEventListener('click', e=>{
+    const btn=e.target.closest('.choice'); if(!btn) return;
+    document.querySelectorAll('.choice').forEach(c=>c.classList.remove('selected'));
+    btn.classList.add('selected');
+    state.type=btn.dataset.key; state.emoji=btn.dataset.emoji;
+    $('seal-btn').disabled=false;
+  });
+
+  $('seal-btn').addEventListener('click', ()=>{
+    if(!state.type) return;
+    $('done-emoji').textContent=state.emoji||'💌';
+    $('summary').innerHTML=`
+      <div class="row"><span class="k">Where</span><span class="v">${state.emoji} ${state.type}</span></div>
+      <div class="row"><span class="k">When</span><span class="v">${CONFIG.night}</span></div>`;
+    show('scene-done'); burst();
+  });
+
+  /* ---- answer text + send ---- */
+  function answerText(){
+    const who=CONFIG.herName?CONFIG.herName:'Me';
+    return `💌 It's a date!\n${state.emoji} ${state.type}\n🗓️ ${CONFIG.night}\n— ${who}`;
+  }
+  $('send-btn').addEventListener('click', async ()=>{
+    const text=answerText();
+    if(CONFIG.whatsappNumber){
+      window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`,'_blank'); return;
+    }
+    if(navigator.share){ try{ await navigator.share({title:"It's a date!", text}); return; }catch(_){ } }
+    copy(text, true);
+  });
+  $('copy-btn').addEventListener('click', ()=>copy(answerText(), false));
+  async function copy(text, sentFallback){
+    try{
+      await navigator.clipboard.writeText(text);
+      $('copy-btn').textContent = sentFallback ? 'Copied — paste it to me ♡' : 'Copied ♡';
+    }catch(_){ $('copy-btn').textContent = 'Press & hold to copy: ' + text; }
+    setTimeout(()=>{ $('copy-btn').textContent='Copy it instead'; }, 2600);
+  }
+
+  /* ---- heart burst on the answer ---- */
+  function burst(){
+    if(reduce()) return;
+    const hearts=['💗','💕','🌹','✨','💞'];
+    for(let i=0;i<18;i++){
+      const h=document.createElement('span');
+      h.textContent=hearts[i%hearts.length];
+      h.style.cssText=`position:fixed;left:${20+Math.random()*60}vw;top:60vh;font-size:${16+Math.random()*22}px;z-index:9;pointer-events:none;transition:transform 1.4s ease,opacity 1.4s ease;`;
+      document.body.appendChild(h);
+      requestAnimationFrame(()=>{
+        h.style.transform=`translate(${(Math.random()-.5)*240}px,${-180-Math.random()*220}px) rotate(${(Math.random()-.5)*120}deg)`;
+        h.style.opacity='0';
+      });
+      setTimeout(()=>h.remove(),1500);
+    }
+  }
+
+  // (No starts in normal flow beside Yes — nothing to position on load.)
+</script>
+</body>
+</html>
