@@ -91,6 +91,16 @@ body.opened #story{opacity:1;visibility:visible}
 .ending .birthday{font-size:clamp(1.5rem,3.5vw,2.4rem);color:#e7d0a2;margin:55px 0 10px;font-style:italic}
 .ending .signature{color:#d4c0ff;font-size:1.2rem;font-style:italic;margin-top:28px}
 .ending .moon{font-size:2.2rem;color:#e8d4a7;margin:35px 0 0}
+
+/* Final cinematic trailer */
+.trailer-section{position:relative;z-index:1;text-align:center;padding:clamp(90px,12vw,150px) 22px;background:radial-gradient(ellipse at 50% 20%,#29213f 0%,#111329 48%,#080916 88%);border-top:1px solid #d8c49b55}
+.trailer-section .eyebrow{margin-bottom:18px}
+.trailer-section h2{font-size:clamp(2.4rem,6vw,4.8rem);font-weight:400;line-height:1.05;margin:0 0 18px;color:#f2e4d0}
+.trailer-section h2 em{color:#d1bdff;font-weight:400}
+.trailer-intro{max-width:650px;margin:0 auto 34px;color:#d8d0df;font-size:1.05rem;line-height:1.9;font-style:italic}
+.trailer-frame{width:min(100%,1100px);margin:0 auto;padding:8px;border:1px solid #d7c19a88;background:linear-gradient(135deg,#d7c19a22,#9b83d322);box-shadow:0 24px 70px #0009,0 0 35px #a58bd622}
+.trailer-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#050610;object-fit:contain}
+.trailer-caption{margin:22px auto 0;color:#c7b6ff;font-size:.68rem;letter-spacing:.25em;text-transform:uppercase}
 footer{text-align:center;padding:26px 15px 34px;color:#8f8ba8;background:#080916;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase}
 @media(max-width:700px){.scene{min-height:95svh;padding:100px 18px 65px;align-items:flex-end}.scene:before{background:linear-gradient(0deg,#080916f2 0%,#080916c9 38%,#08091624 85%),linear-gradient(90deg,#08091655,transparent)}.scene:nth-of-type(even):before{background:linear-gradient(0deg,#080916f2 0%,#080916c9 38%,#08091624 85%),linear-gradient(90deg,#08091655,transparent)}.scene-copy,.scene:nth-of-type(even) .scene-copy{width:min(100%,520px);text-align:left;border-left:1px solid #e9d2a977;border-right:0;padding:23px 22px 25px;background:linear-gradient(135deg,#090b1fdb,#101027ad)}.scene h2{font-size:clamp(2.1rem,9vw,3.2rem)}.scene p{font-size:.98rem}.scene .image-caption{bottom:15px;right:18px;font-size:.5rem}.topline{padding:14px 17px}.topline span{font-size:.53rem;letter-spacing:.18em}.cover{background-position:54% center}.gate-title{font-size:3.2rem}.ending{padding:115px 23px 90px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
@@ -189,6 +199,19 @@ footer{text-align:center;padding:26px 15px 34px;color:#8f8ba8;background:#080916
     <div class="birthday">I love you. Always.</div>
     <div class="signature">Your High Lord · in this world and every other</div>
     <div class="moon">☾ ✦ ∞ ✦ ☽</div>
+  </section>
+
+  <section class="trailer-section" id="trailer" aria-label="The complete cinematic trailer">
+    <div class="eyebrow">A final gift · the story brought to life</div>
+    <h2><em>Ainhoa</em> — A Love Written<br>in the Stars</h2>
+    <p class="trailer-intro">The complete cinematic story of the Night Court: from the first clash of two rival hearts to the battle that changed everything.</p>
+    <div class="trailer-frame">
+      <video controls playsinline preload="metadata" poster="" aria-label="Ainhoa — A Love Written in the Stars, complete 90-second cinematic trailer">
+        <source src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MTXJs9EBVkLSopyMp5tE9RHV8N/65121baf-b62c-4ecd-8ce7-b9ed0c092f43.mp4" type="video/mp4">
+        Your browser does not support HTML video. <a href="https://d2ol7oe51mr4n9.cloudfront.net/user_3MTXJs9EBVkLSopyMp5tE9RHV8N/65121baf-b62c-4ecd-8ce7-b9ed0c092f43.mp4">Watch the trailer</a>.
+      </video>
+    </div>
+    <div class="trailer-caption">90 seconds · one story · written in the stars</div>
   </section>
   <footer>Written beneath a thousand stars · For Ainhoa · The Night Court</footer>
 </main>
